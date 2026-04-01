@@ -1,6 +1,6 @@
 bundle:
   name: data-security-and-privacy
-  uuid: ddfa4f33-ec0e-4f0a-ac88-905bf33f88cb
+  uuid: MASKED-UUID
 include:
 - jobs/*.yml
 variables:
@@ -32,26 +32,26 @@ targets:
     mode: development
     default: true
     workspace:
-      host: https://dbc-baff2b7f-4402.cloud.databricks.com
+      host: https://MASKED-DATABRICKS-HOST
       profile: dev
       root_path: ~/.bundle/${bundle.name}/${bundle.target}
     permissions:
-    - service_principal_name: 0f463a87-f448-4454-90e7-d966e26ac397
+    - service_principal_name: MASKED-SERVICE-PRINCIPAL-1
       level: CAN_MANAGE
-    - service_principal_name: 087facf3-0c59-4fc4-ab3a-a3b1db1b5cd1
+    - service_principal_name: MASKED-SERVICE-PRINCIPAL-2
       level: CAN_MANAGE
-    - user_name: paul.chen@discounttire.com
+    - user_name: masked.user@example.com
       level: CAN_MANAGE
     variables:
       env: dev
-      instance_profile_arn: arn:aws:iam::837259729388:instance-profile/dt-role-us-west-2-databricks-instance-profile-role-dev
-      job_cluster_name: job_cluster_pdm
-      notification_email: paul.chen@discounttire.com
-      s3_external_storage: dt-dev-external
-      s3_managed_storage: dt-dev-dbx-managed
+      instance_profile_arn: arn:aws:iam::MASKED-ACCOUNT-ID:instance-profile/MASKED-INSTANCE-PROFILE
+      job_cluster_name: MASKED-JOB-CLUSTER-NAME
+      notification_email: masked.user@example.com
+      s3_external_storage: masked-external-storage
+      s3_managed_storage: masked-managed-storage
       policy_id:
         lookup:
-          cluster_policy: dt-sbs-data-engineer-job-spot-dev
-      ind_tbl: INDIVIDUAL_TABLE_NAME
+          cluster_policy: MASKED-CLUSTER-POLICY
+      ind_tbl: MASKED-TABLE-NAME
     run_as:
-      service_principal_name: 087facf3-0c59-4fc4-ab3a-a3b1db1b5cd1
+      service_principal_name: MASKED-SERVICE-PRINCIPAL-2
