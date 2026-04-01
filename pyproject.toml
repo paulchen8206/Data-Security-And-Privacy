@@ -1,0 +1,24 @@
+[project]
+name = "data-security-and-privacy"
+version = "0.1.0"
+description = "Databricks security and privacy examples and utilities"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "cryptography",
+  "faker",
+  "mimesis",
+  "ff3",
+  "presidio-analyzer",
+  "presidio-anonymizer",
+  "tabulate",
+]
+
+[dependency-groups]
+dev = [
+  "ipykernel",
+  "pyright",
+]
+
+[tool.uv]
+package = false

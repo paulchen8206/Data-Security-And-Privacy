@@ -1,0 +1,89 @@
+resources:
+  jobs:
+    fake_pii_data_generate:
+      name: fake-pii-data-generate-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: privacy
+      tasks:
+      - task_key: generate_fake_pii
+        notebook_task:
+          notebook_path: ../code/python/fake_pii_data/generate_fake_pii.ipynb
+          source: WORKSPACE
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: privacy
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}
+    privacy_format_preserving_encryption:
+      name: privacy-format-preserving-encryption-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: privacy
+      tasks:
+      - task_key: format_preserving_encryption
+        notebook_task:
+          notebook_path: ../code/python/privacy/format_preserving_encryption/format_preserving_encryption.ipynb
+          source: WORKSPACE
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: privacy
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}
+    identifying_and_tagging_pii:
+      name: identifying-and-tagging-pii-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: privacy
+      tasks:
+      - task_key: identifying_and_tagging_pii
+        notebook_task:
+          notebook_path: ../code/python/privacy/identifying_and_tagging_pii.ipynb
+          source: WORKSPACE
+        job_cluster_key: identifying_and_tagging_pii_cluster
+      job_clusters:
+      - job_cluster_key: identifying_and_tagging_pii_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: privacy
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}

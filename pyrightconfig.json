@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/pyright/main/packages/vscode-pyright/schemas/pyrightconfig.schema.json",
+  "include": [
+    "code/python",
+    "types"
+  ],
+  "stubPath": "types",
+  "extraPaths": [
+    "types"
+  ],
+  "typeCheckingMode": "basic"
+}

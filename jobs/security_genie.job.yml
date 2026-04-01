@@ -1,0 +1,31 @@
+resources:
+  jobs:
+    security_genie_check_ip_acls:
+      name: security-genie-check-ip-acls-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: security-genie
+      tasks:
+      - task_key: check_ip_acls
+        notebook_task:
+          notebook_path: ../code/python/security_genie/check_ip_acls_against_system_tables.ipynb
+          source: WORKSPACE
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: security-genie
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}

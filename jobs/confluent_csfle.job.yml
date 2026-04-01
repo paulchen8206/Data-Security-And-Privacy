@@ -1,0 +1,48 @@
+resources:
+  jobs:
+    confluent_csfle_demo:
+      name: confluent-csfle-demo-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: confluent-csfle
+      tasks:
+      - task_key: confluent_csfle_producer
+        spark_python_task:
+          python_file: ../code/python/confluent_csfle/confluent_csfle_producer.py
+          parameters:
+          - --output-path
+          - /tmp/confluent_csfle_demo/envelope_bundle.json
+        libraries:
+        - pypi:
+            package: cryptography
+        job_cluster_key: standard_cluster
+      - task_key: confluent_csfle_consumer
+        depends_on:
+        - task_key: confluent_csfle_producer
+        spark_python_task:
+          python_file: ../code/python/confluent_csfle/confluent_csfle_consumer.py
+          parameters:
+          - --input-path
+          - /tmp/confluent_csfle_demo/envelope_bundle.json
+        libraries:
+        - pypi:
+            package: cryptography
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: confluent-csfle
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}

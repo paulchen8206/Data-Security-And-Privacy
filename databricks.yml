@@ -1,0 +1,57 @@
+bundle:
+  name: data-security-and-privacy
+  uuid: ddfa4f33-ec0e-4f0a-ac88-905bf33f88cb
+include:
+- jobs/*.yml
+variables:
+  env:
+    description: Deployment environment name.
+  instance_profile_arn:
+    description: AWS instance profile ARN for job clusters.
+  job_cluster_name:
+    description: Shared job cluster name.
+  notification_email:
+    description: Failure notification email address.
+  s3_external_storage:
+    description: External S3 storage location.
+  s3_managed_storage:
+    description: Managed S3 storage location.
+  policy_id:
+    description: Cluster policy ID used for job clusters.
+  ind_tbl:
+    description: Input table name for privacy workflows.
+sync:
+  include:
+  - code/**
+  - jobs/**
+  - pyproject.toml
+  - uv.lock
+  - requirements.txt
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-baff2b7f-4402.cloud.databricks.com
+      profile: dev
+      root_path: ~/.bundle/${bundle.name}/${bundle.target}
+    permissions:
+    - service_principal_name: 0f463a87-f448-4454-90e7-d966e26ac397
+      level: CAN_MANAGE
+    - service_principal_name: 087facf3-0c59-4fc4-ab3a-a3b1db1b5cd1
+      level: CAN_MANAGE
+    - user_name: paul.chen@discounttire.com
+      level: CAN_MANAGE
+    variables:
+      env: dev
+      instance_profile_arn: arn:aws:iam::837259729388:instance-profile/dt-role-us-west-2-databricks-instance-profile-role-dev
+      job_cluster_name: job_cluster_pdm
+      notification_email: paul.chen@discounttire.com
+      s3_external_storage: dt-dev-external
+      s3_managed_storage: dt-dev-dbx-managed
+      policy_id:
+        lookup:
+          cluster_policy: dt-sbs-data-engineer-job-spot-dev
+      ind_tbl: INDIVIDUAL_TABLE_NAME
+    run_as:
+      service_principal_name: 087facf3-0c59-4fc4-ab3a-a3b1db1b5cd1

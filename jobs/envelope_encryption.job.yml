@@ -1,0 +1,60 @@
+resources:
+  jobs:
+    envelope_encryption_keyvault_admin_setup:
+      name: envelope-encryption-keyvault-admin-setup-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: envelope-encryption
+      tasks:
+      - task_key: keyvault_admin_setup
+        notebook_task:
+          notebook_path: ../code/python/envelope_encryption/keyvault_admin_setup.ipynb
+          source: WORKSPACE
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: envelope-encryption
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}
+    envelope_encryption_keyvault_admin_rotation:
+      name: envelope-encryption-keyvault-admin-rotation-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: envelope-encryption
+      tasks:
+      - task_key: keyvault_admin_rotation
+        notebook_task:
+          notebook_path: ../code/python/envelope_encryption/keyvault_admin_rotation.ipynb
+          source: WORKSPACE
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: envelope-encryption
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}

@@ -1,0 +1,178 @@
+resources:
+  jobs:
+    ai_guardrails_code_shield:
+      name: ai-guardrails-code-shield-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: ai-guardrails
+      tasks:
+      - task_key: code_shield
+        notebook_task:
+          notebook_path: ../code/python/ai_guardrails/code_shield/code_shield.ipynb
+          source: WORKSPACE
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: ai-guardrails
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}
+    ai_guardrails_llama_firewall:
+      name: ai-guardrails-llama-firewall-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: ai-guardrails
+      tasks:
+      - task_key: llama_firewall
+        notebook_task:
+          notebook_path: ../code/python/ai_guardrails/llama_firewall/llama_firewall.ipynb
+          source: WORKSPACE
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: ai-guardrails
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}
+    ai_guardrails_llama_guard_3:
+      name: ai-guardrails-llama-guard-3-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: ai-guardrails
+      tasks:
+      - task_key: llama_guard_3
+        notebook_task:
+          notebook_path: ../code/python/ai_guardrails/llama_guard/llama_guard_text.ipynb
+          source: WORKSPACE
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: ai-guardrails
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}
+    ai_guardrails_llama_guard_4_gpu:
+      name: ai-guardrails-llama-guard-4-gpu-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: ai-guardrails
+        special_compute: gpu
+      tasks:
+      - task_key: llama_guard_4_gpu
+        notebook_task:
+          notebook_path: ../code/python/ai_guardrails/llama_guard/llama_guard_vision_gpu.ipynb
+          source: WORKSPACE
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: ai-guardrails
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}
+    ai_guardrails_prompt_guard_2:
+      name: ai-guardrails-prompt-guard-2-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: ai-guardrails
+      tasks:
+      - task_key: prompt_guard_2
+        notebook_task:
+          notebook_path: ../code/python/ai_guardrails/prompt_guard/prompt_guard.ipynb
+          source: WORKSPACE
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: ai-guardrails
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}
+    ai_guardrails_red_team_blackice:
+      name: ai-guardrails-red-team-blackice-${bundle.target}
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      email_notifications:
+        on_failure:
+        - ${var.notification_email}
+      tags:
+        project: data-security-and-privacy
+        domain: ai-guardrails
+        special_compute: dcs
+      tasks:
+      - task_key: blackice
+        notebook_task:
+          notebook_path: ../code/python/ai_guardrails/red_team/blackice.ipynb
+          source: WORKSPACE
+        job_cluster_key: standard_cluster
+      job_clusters:
+      - job_cluster_key: standard_cluster
+        new_cluster:
+          policy_id: ${var.policy_id}
+          spark_version: 16.4.x-scala2.12
+          node_type_id: m5d.large
+          num_workers: 1
+          custom_tags:
+            Function: ai-guardrails
+            JobType: BATCH
+          aws_attributes:
+            instance_profile_arn: ${var.instance_profile_arn}
