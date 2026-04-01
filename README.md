@@ -1,20 +1,20 @@
-# data-security-and-privacy
+# 🟧 data-security-and-privacy
 
 Primary documentation for the data-security-and-privacy project: Databricks notebooks covering data privacy, encryption, AI/LLM safety guardrails, and security monitoring.
 
-## Contents
+## 🟦 Contents
 
-### Data Privacy (`code/python/privacy/`)
+### 🟩 Data Privacy (`code/python/privacy/`)
 
 - **Identifying and Tagging PII** — Scans Unity Catalog tables for PII using [Presidio](https://github.com/microsoft/presidio), then automatically tags columns and tables with detected entity types (SSN, email, credit card, etc.).
 - **Format-Preserving Encryption** — Encrypts PII fields using FF3 cipher while preserving the original data format, enabling encrypted data to pass format validations.
 - **Information Schema PII Tags** (`SQL`) — Queries to join PII tags with privilege grants, answering "who has access to PII data?"
 
-### Attribute-Based Access Control (`code/python/abac/`)
+### 🟩 Attribute-Based Access Control (`code/python/abac/`)
 
 Implements ABAC policies using Unity Catalog column masks and row filters. Creates per-PII-type redaction functions (e.g., `redact_email`, `redact_ssn`, `redact_credit_card`) that dynamically mask columns based on tags and group membership.
 
-### Envelope Encryption (`code/python/envelope_encryption/`, `code/python/envelope_encryption_v2/`)
+### 🟩 Envelope Encryption (`code/python/envelope_encryption/`, `code/python/envelope_encryption_v2/`)
 
 Hierarchical key management with Key Encryption Keys (KEK) and Data Encryption Keys (DEK):
 
@@ -26,7 +26,7 @@ Hierarchical key management with Key Encryption Keys (KEK) and Data Encryption K
 
 Both versions demonstrate column-level encryption with automatic decryption via column masks for authorized users.
 
-### Confluent Client-Side Field-Level Encryption Demo (`code/python/confluent_csfle/`)
+### 🟩 Confluent Client-Side Field-Level Encryption Demo (`code/python/confluent_csfle/`)
 
 Demonstrates client-side field-level encryption (CSFLE) for Kafka-style event payloads using envelope encryption:
 
@@ -35,7 +35,7 @@ Demonstrates client-side field-level encryption (CSFLE) for Kafka-style event pa
 - Preserves non-sensitive fields for routing and filtering
 - Decrypts encrypted fields on the consumer side after DEK unwrap
 
-### AI Guardrails (`code/python/ai_guardrails/`)
+### 🟩 AI Guardrails (`code/python/ai_guardrails/`)
 
 Deploy and test safety guardrails for LLM endpoints on Databricks AI Gateway:
 
@@ -44,7 +44,7 @@ Deploy and test safety guardrails for LLM endpoints on Databricks AI Gateway:
 - **Prompt Guard 2** — Input guardrail detecting prompt injection and jailbreak attempts.
 - **Red Teaming (BlackIce)** — Automated adversarial testing of model endpoints using [Garak](https://github.com/NVIDIA/garak) with DAN jailbreak probes. Includes alert definitions for monitoring guardrail triggers and egress denials.
 
-### Security Genie (`code/python/security_genie/`)
+### 🟩 Security Genie (`code/python/security_genie/`)
 
 An AI-powered security auditing assistant built on Databricks audit logs (`system.access.audit`):
 
@@ -53,19 +53,19 @@ An AI-powered security auditing assistant built on Databricks audit logs (`syste
 - **IP ACL Validation** — Checks current IP access control lists against actual traffic to identify unauthorized access attempts.
 - **Example Queries** — Ready-to-use security investigation queries: unauthorized access, secret access patterns, Delta Sharing from untrusted networks, Databricks support access, and more.
 
-### Fake PII Data Generator (`code/python/fake_pii_data/`)
+### 🟩 Fake PII Data Generator (`code/python/fake_pii_data/`)
 
 Generates realistic synthetic PII data (names, SSNs, emails, credit cards, IPs, IBANs, etc.) using Faker and Mimesis. Configurable from 1K to 1M rows, saved as Unity Catalog tables for testing privacy and encryption workflows.
 
-### Common Utilities (`code/python/common/`)
+### 🟩 Common Utilities (`code/python/common/`)
 
 `code/python/common/privacy_functions.ipynb` — Shared `PIIScanner` class wrapping Presidio for distributed PII detection across Spark DataFrames, with automatic Unity Catalog tagging and commenting.
 
-### Alerts (`code/sql/alerts/`)
+### 🟩 Alerts (`code/sql/alerts/`)
 
 Databricks SQL alert definitions for monitoring serverless compute egress denials.
 
-## Python Packaging
+## 🟦 Python Packaging
 
 Project dependencies are managed in `pyproject.toml` (modern Python packaging).
 
@@ -73,7 +73,7 @@ Project dependencies are managed in `pyproject.toml` (modern Python packaging).
 
 Cloud-specific notebooks also require `pycryptodome`, `azure-keyvault-keys`, and `azure-identity` (see `code/python/envelope_encryption_v2/requirements.txt`).
 
-## Local Python Environment (uv + .venv)
+## 🟦 Local Python Environment (uv + .venv)
 
 This project supports [uv](https://docs.astral.sh/uv/) for dependency management and uses a local virtual environment at `.venv`.
 
@@ -97,7 +97,7 @@ Optional: refresh `requirements.txt` from the uv-managed environment when needed
 uv export --format requirements-txt --no-hashes -o requirements.txt
 ```
 
-## Workspace Hygiene
+## 🟦 Workspace Hygiene
 
 To keep the repository focused on source assets, local/generated files are excluded by `.gitignore`.
 
@@ -107,6 +107,6 @@ To keep the repository focused on source assets, local/generated files are exclu
 
 If needed, regenerate local bundle artifacts via Databricks bundle commands in your local environment.
 
-## License
+## 🟦 License
 
 License file is not currently included in this repository.

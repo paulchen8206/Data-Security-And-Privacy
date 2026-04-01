@@ -1,8 +1,8 @@
-# data-security-and-privacy notebooks
+# 🟧 data-security-and-privacy notebooks
 
 This directory contains notebooks for the data-security-and-privacy project, organized by topic.
 
-## Directory Overview
+## 🟦 Directory Overview
 
 | Directory | Description |
 |---|---|
@@ -15,7 +15,7 @@ This directory contains notebooks for the data-security-and-privacy project, org
 | **ai_guardrails** | LLM safety tools including Llama Guard for content classification, Prompt Guard for injection detection, Code Shield for insecure code detection, and red-teaming utilities. |
 | **security_genie** | Audit and monitoring queries against Databricks system tables, packaged for use with Genie. Includes IP ACL checks, example SQL queries, and ETL setup. |
 
-## Suggested Exploration Order
+## 🟦 Suggested Exploration Order
 
 1. **fake_pii_data** -- Start here to generate a test dataset with realistic PII columns.
 2. **privacy** -- Scan the test data for PII and apply classification tags to columns.
@@ -25,7 +25,7 @@ This directory contains notebooks for the data-security-and-privacy project, org
 6. **ai_guardrails** -- Set up safety guardrails for LLM-powered applications.
 7. **security_genie** -- Monitor workspace activity and audit access patterns using system tables.
 
-## Workspace Hygiene
+## 🟦 Workspace Hygiene
 
 Keep this directory focused on notebooks and supporting source assets. Avoid committing local cache or generated runtime artifacts while working through notebooks.
 

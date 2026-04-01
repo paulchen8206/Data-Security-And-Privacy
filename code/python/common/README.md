@@ -1,18 +1,18 @@
-# data-security-and-privacy - common utilities
+# 🟧 data-security-and-privacy - common utilities
 
 Shared utility module used across multiple notebooks in this repository.
 
-## privacy_functions.ipynb
+## 🟦 privacy_functions.ipynb
 
 Provides reusable functions and classes for PII (Personally Identifiable Information) operations on Databricks.
 
-### What it provides
+### 🟩 What it provides
 
 - **Fake data generation** -- `generate_fake_pii_data()` produces a Spark DataFrame with 30+ columns of realistic fake PII (names, emails, SSNs, credit cards, IBANs, IP addresses, passports, etc.), including struct, map, and array column types.
 - **PIIScanner class** -- Scans Spark DataFrames and Unity Catalog tables/views for PII using Microsoft Presidio. It detects entity types (e.g., `EMAIL_ADDRESS`, `US_SSN`, `CREDIT_CARD`), filters results by configurable hit rate and confidence score thresholds, and can automatically apply Unity Catalog tags and comments to flag tables and columns containing PII.
 - **Helper utilities** -- `get_selection()` for widget multi-select handling, `all_supported_entities` list of Presidio entity types.
 
-### Key classes and functions
+### 🟩 Key classes and functions
 
 | Name | Description |
 |------|-------------|
@@ -25,7 +25,7 @@ Provides reusable functions and classes for PII (Personally Identifiable Informa
 | `get_selection()` | Resolves "ALL" in widget multi-select values to the full option list |
 | `all_supported_entities` | List of all Presidio entity types supported by the scanner |
 
-### Dependencies
+### 🟩 Dependencies
 
 - `presidio_analyzer` -- Microsoft Presidio text analytics engine for PII detection
 - `presidio_anonymizer` -- Microsoft Presidio anonymization (used downstream)
@@ -33,7 +33,7 @@ Provides reusable functions and classes for PII (Personally Identifiable Informa
 - `mimesis` -- Additional fake data generation (EN locale)
 - `pyspark` -- Spark DataFrames, UDFs, and SQL
 
-### Usage context
+### 🟩 Usage context
 
 This module is imported via `%run ../../common/privacy_functions` by:
 

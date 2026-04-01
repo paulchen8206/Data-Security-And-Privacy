@@ -1,8 +1,8 @@
-# data-security-and-privacy - Llama Guard
+# 🟧 data-security-and-privacy - Llama Guard
 
 Content safety guardrails powered by Meta's Llama Guard models. These classify user prompts against 14 safety categories and return accept/reject decisions in Databricks Guardrails format for use as **input** guardrails on AI Gateway.
 
-## Models
+## 🟦 Models
 
 | Model | Parameters | Notes |
 | ----- | ---------- | ----- |
@@ -10,7 +10,7 @@ Content safety guardrails powered by Meta's Llama Guard models. These classify u
 | [Llama Guard 3 8B](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard3/8B/MODEL_CARD.md) | 8 billion | Higher accuracy, requires GPU compute |
 | [Llama Guard 4 12B](https://huggingface.co/meta-llama/Llama-Guard-4-12B) | 12 billion | Latest generation with vision support, requires multi-GPU (deployed on GPU clusters) |
 
-## Files
+## 🟦 Files
 
 | File | Type | Description |
 | ---- | ---- | ----------- |
@@ -19,7 +19,7 @@ Content safety guardrails powered by Meta's Llama Guard models. These classify u
 | `llama_guard_text.ipynb` | Deployment notebook | End-to-end notebook: download, log, register, deploy, and test the text-focused Llama Guard deployment |
 | `llama_guard_vision_gpu.ipynb` | Deployment notebook | End-to-end notebook: download, log, register, deploy, and test the GPU-backed vision-capable Llama Guard deployment |
 
-## Safety Categories
+## 🟦 Safety Categories
 
 All Llama Guard models classify content across these 14 categories:
 
@@ -38,13 +38,13 @@ All Llama Guard models classify content across these 14 categories:
 - **S13**: Elections
 - **S14**: Code Interpreter Abuse
 
-## Compute Requirements
+## 🟦 Compute Requirements
 
 - **Llama Guard 3 1B**: Serverless high-memory compute (32 GB+) or GPU cluster
 - **Llama Guard 3 8B**: GPU cluster (Medium workload size recommended)
 - **Llama Guard 4 12B**: Multi-GPU cluster with `device_map="auto"` and bfloat16 precision
 
-## Prerequisites
+## 🟦 Prerequisites
 
 - HuggingFace access token with Meta Llama model access
 - Unity Catalog for model registration

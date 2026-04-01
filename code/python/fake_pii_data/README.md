@@ -1,12 +1,12 @@
-# data-security-and-privacy - fake_pii_data
+# 🟧 data-security-and-privacy - fake_pii_data
 
 Databricks notebook for generating realistic fake PII test data across multiple locales and writing it to a Unity Catalog table. Designed to scale from thousands to billions of rows.
 
-## generate_fake_pii.ipynb
+## 🟦 generate_fake_pii.ipynb
 
 Generates configurable volumes of fake PII data using `faker` and `mimesis` with 8 locales, then saves the result as a Delta table in Unity Catalog.
 
-### Widget parameters
+### 🟩 Widget parameters
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
@@ -17,7 +17,7 @@ Generates configurable volumes of fake PII data using `faker` and `mimesis` with
 | `schema` | dropdown | First schema in selected catalog | Target schema within the selected catalog. |
 | `table_name` | text | `fake_pii_data_<timestamp>` | Name of the output table. Defaults to a timestamped name to avoid collisions. |
 
-### Scaling guide
+### 🟩 Scaling guide
 
 | Rows | Suggested `rows_per_partition` | Approximate partitions |
 |------|-------------------------------|----------------------|
@@ -27,7 +27,7 @@ Generates configurable volumes of fake PII data using `faker` and `mimesis` with
 
 For billion-row runs, use a cluster with autoscaling workers and set `rows_per_partition` to 50,000–100,000 to balance memory usage against task scheduling overhead.
 
-### Locales
+### 🟩 Locales
 
 Data is generated across 8 locales, randomly assigned per row:
 
@@ -35,7 +35,7 @@ Data is generated across 8 locales, randomly assigned per row:
 
 Each row's `locale` column records which locale was used, and locale-sensitive fields (names, addresses, national IDs, driver's licenses, phone numbers) reflect that locale's conventions.
 
-### Output format
+### 🟩 Output format
 
 The notebook produces a table with 27 columns:
 
@@ -69,14 +69,14 @@ The notebook produces a table with 27 columns:
 | `company` | string | No | Company or organization name |
 | `job_title` | string | No | Job title or occupation |
 
-### Architecture
+### 🟩 Architecture
 
 - All `faker` and `mimesis` generators are initialized **inside** the `applyInPandas` UDF, so they run on executors without serialization overhead
 - Each row is generated independently via list comprehension — every row gets unique values
 - `spark.range()` with explicit `numPartitions` controls parallelism, making it straightforward to scale across large clusters
 - The `rows_per_partition` widget lets users tune the memory-vs-parallelism trade-off
 
-### Prerequisites
+### 🟩 Prerequisites
 
 - `faker` and `mimesis` pip packages (installed automatically by the first notebook cell)
 - Write access to the target Unity Catalog catalog and schema

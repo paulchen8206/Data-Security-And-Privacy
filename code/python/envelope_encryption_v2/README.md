@@ -1,8 +1,8 @@
-# data-security-and-privacy - Envelope Encryption v2
+# 🟧 data-security-and-privacy - Envelope Encryption v2
 
 Version 2 extends the [v1 envelope encryption pattern](../envelope_encryption/) by integrating with **cloud-native KMS services** instead of storing keys solely within Databricks. KEKs are managed by the cloud provider (AWS KMS, AWS Secrets Manager, or Azure Key Vault), providing hardware-backed key protection, audit logging, and centralized key lifecycle management.
 
-## What v2 Adds Over v1
+## 🟦 What v2 Adds Over v1
 
 - Cloud KMS integration for KEK management (keys never leave the cloud provider)
 - Unity Catalog **service credentials** for secure cross-cloud authentication
@@ -10,7 +10,7 @@ Version 2 extends the [v1 envelope encryption pattern](../envelope_encryption/) 
 - Batch Python UDFs with executor-local caching for efficient key unwrapping
 - Account-group-based access control via `<catalog>.<schema>.crypto.user` groups
 
-## Supported Backends
+## 🟦 Supported Backends
 
 | Backend | Directory | KEK Storage | DEK Storage |
 | ------- | --------- | ----------- | ----------- |
@@ -18,7 +18,7 @@ Version 2 extends the [v1 envelope encryption pattern](../envelope_encryption/) 
 | AWS Secrets Manager | `aws/secrets_manager/` | AWS Secrets Manager (with pycryptodome KEK wrapping) | AWS Secrets Manager (as secret values) |
 | Azure Key Vault | `azure/akv/` | Azure Key Vault (RSA key) | `crypto.keyvault` UC table (wrapped by AKV) |
 
-## Directory Structure
+## 🟦 Directory Structure
 
 ```text
 envelope_encryption_v2/
@@ -33,7 +33,7 @@ envelope_encryption_v2/
   requirements.txt     Python dependencies (pycryptodome, azure-keyvault-keys, azure-identity)
 ```
 
-## How to Run Each Variant
+## 🟦 How to Run Each Variant
 
 Each variant follows the same general pattern: run the setup notebook first, then use the user notebook to verify. See the README in each subdirectory for specifics.
 

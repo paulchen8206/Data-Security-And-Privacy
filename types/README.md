@@ -1,15 +1,15 @@
-# data-security-and-privacy local typings and type stubs
+# 🟧 data-security-and-privacy local typings and type stubs
 
 This folder is for **local IDE intellisense only**.
 
 Use it to keep custom typing artifacts that improve editor autocomplete and static analysis without affecting Databricks runtime deployment.
 
-## Supported file types
+## 🟦 Supported file types
 
 - TypeScript definitions: `*.d.ts`
 - Python type stubs: `*.pyi`
 
-## Example layout
+## 🟦 Example layout
 
 ```text
 types/
@@ -19,12 +19,12 @@ types/
       functions.pyi
 ```
 
-## Notes
+## 🟦 Notes
 
 - Files in this folder are not included in bundle sync by default because `databricks.yml` sync includes source and packaging files (`code/**`, `jobs/**`, `pyproject.toml`, `uv.lock`, and `requirements.txt`) but not `types/**`.
 - Keep stubs lightweight and focused on signatures your team uses often.
 
-## Pyright integration
+## 🟦 Pyright integration
 
 The workspace now includes `pyrightconfig.json` with:
 

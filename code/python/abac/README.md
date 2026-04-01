@@ -1,8 +1,8 @@
-# data-security-and-privacy - ABAC
+# 🟧 data-security-and-privacy - ABAC
 
 Attribute-Based Access Control (ABAC) uses Unity Catalog tags and column masks to dynamically control access to sensitive data. Rather than managing permissions on individual columns across many tables, ABAC lets you define policies based on column metadata (tags) so that masking rules are automatically applied wherever a tagged column appears.
 
-## How It Works
+## 🟦 How It Works
 
 The approach has three steps:
 
@@ -12,7 +12,7 @@ The approach has three steps:
 
 3. **Create ABAC policies.** Each policy ties a tag to a masking function and specifies which users are subject to the mask. Policies are applied at the catalog level and automatically match any column with the corresponding tag.
 
-## Redaction Functions
+## 🟦 Redaction Functions
 
 | Function | Strategy | Example |
 |---|---|---|
@@ -25,7 +25,7 @@ The approach has three steps:
 | `redact_digits` | Replace all digits with `*` | `555-123-4567` -> `***-***-****` |
 | `mask_string` | Mask all upper, lower, and numeric characters | `123 Main St` -> `nnn Xxxx Xx` |
 
-## Policies Created
+## 🟦 Policies Created
 
 | Policy | Tag | Masking Function |
 |---|---|---|
@@ -40,11 +40,11 @@ The approach has three steps:
 | `redact_iban` | `class.iban_code` | `redact_substring` |
 | `redact_credit_card` | `class.credit_card` | `redact_endstring` |
 
-## The `pii_viewer` Group
+## 🟦 The `pii_viewer` Group
 
 All policies are applied to `account users` **except** members of the `{catalog}.pii_viewer` group. Users in this account-level group will see unmasked data. This provides a simple exception mechanism for authorized personnel (e.g., data stewards, compliance officers) who need access to raw PII.
 
-## Prerequisites
+## 🟦 Prerequisites
 
 - **Unity Catalog** enabled on your Databricks workspace.
 - **Tagged columns.** Columns must already be tagged with the appropriate `class.*` tags (see the `privacy` notebooks for automated PII scanning and tagging).

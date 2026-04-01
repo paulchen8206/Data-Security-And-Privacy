@@ -1,8 +1,8 @@
-# data-security-and-privacy - Security Genie
+# 🟧 data-security-and-privacy - Security Genie
 
 Security Genie is an AI-powered security auditing tool for Databricks. It provides a Genie space that helps platform users analyse user activities and system events for security and monitoring purposes using natural language queries backed by SQL functions and audit log analysis.
 
-## Files
+## 🟦 Files
 
 | File | Purpose |
 |------|---------|
@@ -13,14 +13,14 @@ Security Genie is an AI-powered security auditing tool for Databricks. It provid
 | `instructions.txt` | Genie space instructions that guide the AI assistant on how to respond to security-related questions. |
 | `metadata.md` | Genie space metadata (description and sample questions). |
 
-## Setup
+## 🟦 Setup
 
 1. **Configure widget parameters** (see below).
 2. **Run `setup.ipynb`** to create the target schema and the `failed_authentication_attempts()` and `failed_ip_access_attempts()` table functions.
 3. **Run `etl.ipynb`** to create the `audit_logs` materialized view.
 4. **Run `check_ip_acls_against_system_tables.ipynb`** to populate the `good_ips_list` table and create the `auth_attempts_outside_perimeter()` function.
 
-## Widget Parameters
+## 🟦 Widget Parameters
 
 The notebooks use Databricks widgets to parameterise the target catalog and schema:
 
@@ -29,7 +29,7 @@ The notebooks use Databricks widgets to parameterise the target catalog and sche
 | `catalog` | `main` | The Unity Catalog catalog to use |
 | `schema` | `default` | The schema within the catalog |
 
-## Custom Functions
+## 🟦 Custom Functions
 
 | Function | Detects |
 |----------|---------|
